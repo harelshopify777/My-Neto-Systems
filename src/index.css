@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Heebo", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-[#f6f6f7] text-[#202223] selection:bg-blue-100;
+  }
+}
+
+@layer components {
+  .surface {
+    @apply bg-white border border-[#e1e3e5] rounded-lg shadow-sm;
+  }
+  
+  .input-field {
+    @apply flex h-10 w-full rounded-md border border-[#c9cccf] bg-white px-3 py-2 text-sm shadow-sm transition-all placeholder:text-[#8c9196] focus-visible:outline-none focus:border-[#008060] focus:ring-1 focus:ring-[#008060] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-semibold tracking-tight transition-all focus-visible:outline-none bg-[#008060] text-white shadow-sm hover:bg-[#006e52] active:scale-[0.98] h-9 px-4 py-2;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-semibold tracking-tight transition-all focus-visible:outline-none border border-[#c9cccf] bg-white text-[#303030] shadow-sm hover:bg-gray-50 active:scale-[0.98] h-9 px-4 py-2;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold transition-colors;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full hover:bg-gray-400;
+}
+
+/* Page transitions */
+.fade-enter {
+  opacity: 0;
+}
+.fade-enter-active {
+  opacity: 1;
+  transition: opacity 200ms ease-in;
+}
+.fade-exit {
+  opacity: 1;
+}
+.fade-exit-active {
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
